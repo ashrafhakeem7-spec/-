@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>منيو مطعم المدينة</title>
+<style>
+:root{
+  --primary:#e67e22; --secondary:#2c3e50; --bg:#f8f9fa; --danger:#e74c3c;
+}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;background:var(--bg);margin:0;padding-bottom:220px;color:var(--secondary);-webkit-font-smoothing:antialiased}
+header{background:var(--secondary);color:#fff;text-align:center;padding:20px;border-radius:0 0 20px 20px;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
+.container{padding:15px;max-width:980px;margin:0 auto}
+.category-title{color:var(--primary);border-right:4px solid var(--primary);padding-right:10px;margin:25px 0 15px}
+.item-card{background:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px;margin-bottom:10px;border-radius:12px;box-shadow:0 2px 5px rgba(0,0,0,0.05);gap:12px}
+.item-info{flex:1;direction:rtl}
+.item-name{font-weight:bold;font-size:1.05em;color:var(--secondary)}
+.item-price{color:var(--primary);font-weight:bold;margin-top:6px}
+.add-btn{background:var(--primary);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+.qty-controls{display:flex;align-items:center;gap:8px}
+.qty-btn{background:#f1f1f1;border:1px solid #e6e6e6;padding:6px 10px;border-radius:8px;cursor:pointer}
+.badge{background:#25D366;color:#fff;padding:4px 8px;border-radius:999px;font-weight:bold}
+.cart-toggle{position:fixed;right:16px;bottom:140px;background:var(--primary);color:#fff;border:none;padding:12px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,0.15);cursor:pointer;z-index:1200}
+.cart-section{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -5px 15px rgba(0,0,0,0.08);border-radius:20px 20px 0 0;padding:12px;max-height:60vh;overflow:auto;z-index:1100;transition:transform .28s ease}
+.cart-collapsed{transform:translateY(86%);pointer-events:none;opacity:.98}
+.cart-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:0.95em}
+.remove-btn{color:var(--danger);border:none;background:none;font-weight:bold;cursor:pointer;font-size:1.1em}
+.total-price-bar{text-align:center;font-weight:bold;margin:10px 0;color:var(--secondary);font-size:1.05em}
+.send-btn{background:#25D366;color:white;border:none;width:100%;padding:12px;border-radius:10px;font-size:1.05em;font-weight:bold;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px}
+.small{font-size:.9em;color:#666}
+.input-inline{display:flex;gap:8px;align-items:center}
+.input-inline input, .input-inline textarea{padding:8px;border-radius:8px;border:1px solid #e6e6e6;min-width:0}
+.note{width:100%;resize:vertical;margin-top:8px}
+.item-img{width:120px;height:80px;object-fit:cover;border-radius:10px;border:1px solid #eee}
+@media (min-width:700px){
+  .container{padding:24px}
+  .cart-toggle{right:32px;bottom:160px}
+  .cart-section{left:auto;right:24px;bottom:24px;width:380px;border-radius:16px;padding:16px;max-height:80vh}
+  .cart-collapsed{transform:translateY(90%);pointer-events:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>مطعم المدينة 🏰</h1>
+  <p>اختر وجباتك المفضلة وسنصلك فوراً</p>
+</header>
+
+<main class="container" id="menu">
+  <h2 class="category-title">🔥 وجبات ساخنة</h2>
+
+  <div class="item-card" data-name="شاورما" data-price="20" role="article" aria-label="شاورما 20">
+    <img class="item-img" src="https://source.unsplash.com/160x120/?shawarma" alt="صورة شاورما" />
+    <div class="item-info">
+      <div class="item-name">شاورما 🌯</div>
+      <div class="item-price" data-price-display>₪20</div>
+    </div>
+    <div class="input-inline">
+      <div class="qty-controls" aria-label="تحكّم بالكمية">
+        <button class="qty-btn" data-action="decrease" aria-label="نقص">−</button>
+        <span class="small qty-display" aria-live="polite" style="min-width:26px;text-align:center">1</span>
+        <button class="qty-btn" data-action="increase" aria-label="زد">+</button>
+      </div>
+      <button class="add-btn" data-action="add" aria-label="أضف شاورما">إضافة +</button>
+    </div>
+  </div>
+
+  <div class="item-card" data-name="برجر" data-price="25" role="article" aria-label="برجر 25">
+    <img class="item-img" src="https://source.unsplash.com/160x120/?burger" alt="صورة برجر" />
+    <div class="item-info">
+      <div class="item-name">برجر 🍔</div>
+      <div class="item-price" data-price-display>₪25</div>
+    </div>
+    <div class="input-inline">
+      <div class="qty-controls" aria-label="تحكّم بالكمية">
+        <button class="qty-btn" data-action="decrease" aria-label="نقص">−</button>
+        <span class="small qty-display" aria-live="polite" style="min-width:26px;text-align:center">1</span>
+        <button class="qty-btn" data-action="increase" aria-label="زد">+</button>
+      </div>
+      <button class="add-btn" data-action="add" aria-label="أضف برجر">إضافة +</button>
+    </div>
+  </div>
+
+  <div class="item-card" data-name="بطاطا" data-price="8" role="article" aria-label="بطاطا 8">
+    <img class="item-img" src="https://source.unsplash.com/160x120/?fries" alt="صورة بطاطا" />
+    <div class="item-info">
+      <div class="item-name">بطاطا 🍟</div>
+      <div class="item-price" data-price-display>₪8</div>
+    </div>
+    <div class="input-inline">
+      <div class="qty-controls" aria-label="تحكّم بالكمية">
+        <button class="qty-btn" data-action="decrease" aria-label="نقص">−</button>
+        <span class="small qty-display" aria-live="polite" style="min-width:26px;text-align:center">1</span>
+        <button class="qty-btn" data-action="increase" aria-label="زد">+</button>
+      </div>
+      <button class="add-btn" data-action="add" aria-label="أضف بطاطا">إضافة +</button>
+    </div>
+  </div>
+
+  <h2 class="category-title">🥤 مشروبات باردة</h2>
+
+  <div class="item-card" data-name="كولا" data-price="5" role="article" aria-label="كولا 5">
+    <img class="item-img" src="https://source.unsplash.com/160x120/?cola,soda" alt="صورة كولا" />
+    <div class="item-info">
+      <div class="item-name">كولا 🥤</div>
+      <div class="item-price" data-price-display>₪5</div>
+    </div>
+    <div class="input-inline">
+      <div class="qty-controls" aria-label="تحكّم بالكمية">
+        <button class="qty-btn" data-action="decrease" aria-label="نقص">−</button>
+        <span class="small qty-display" aria-live="polite" style="min-width:26px;text-align:center">1</span>
+        <button class="qty-btn" data-action="increase" aria-label="زد">+</button>
+      </div>
+      <button class="add-btn" data-action="add" aria-label="أضف كولا">إضافة +</button>
+    </div>
+  </div>
+
+  <div class="item-card" data-name="عصير طبيعي" data-price="6" role="article" aria-label="عصير طبيعي 6">
+    <img class="item-img" src="https://source.unsplash.com/160x120/?juice,natural" alt="صورة عصير طبيعي" />
+    <div class="item-info">
+      <div class="item-name">عصير طبيعي 🍹</div>
+      <div class="item-price" data-price-display>₪6</div>
+    </div>
+    <div class="input-inline">
+      <div class="qty-controls" aria-label="تحكّم بالكمية">
+        <button class="qty-btn" data-action="decrease" aria-label="نقص">−</button>
+        <span class="small qty-display" aria-live="polite" style="min-width:26px;text-align:center">1</span>
+        <button class="qty-btn" data-action="increase" aria-label="زد">+</button>
+      </div>
+      <button class="add-btn" data-action="add" aria-label="أضف عصير">إضافة +</button>
+    </div>
+  </div>
+
+  <h2 class="category-title">💨 اراجيل</h2>
+
+  <div class="item-card" data-name="ارجيله تفاحتين" data-price="25" role="article" aria-label="ارجيله تفاحتين 25">
+    <img class="item-img" src="https://source.unsplash.com/160x120/?hookah,shisha,apple" alt="صورة اراجيـل تفاحتين" />
+    <div class="item-info">
+      <div class="item-name">ارجيله تفاحتين 🍎🍎</div>
+      <div class="item-price" data-price-display>₪25</div>
+    </div>
+    <div class="input-inline">
+      <div class="qty-controls" aria-label="تحكّم بالكمية">
+        <button class="qty-btn" data-action="decrease" aria-label="نقص">−</button>
+        <span class="small qty-display" aria-live="polite" style="min-width:26px;text-align:center">1</span>
+        <button class="qty-btn" data-action="increase" aria-label="زد">+</button>
+      </div>
+      <button class="add-btn" data-action="add" aria-label="أضف اراجيـل تفاحتين">إضافة +</button>
+    </div>
+  </div>
+
+  <div class="item-card" data-name="ارجيله ليمون ونعنع" data-price="9" role="article" aria-label="ارجيله ليمون ونعنع 9">
+    <img class="item-img" src="https://source.unsplash.com/160x120/?hookah,lemon,mint" alt="صورة اراجيـل ليمون ونعنع" />
+    <div class="item-info">
+      <div class="item-name">ارجيله ليمون ونعنع 🍋🌿</div>
+      <div class="item-price" data-price-display>₪9</div>
+    </div>
+    <div class="input-inline">
+      <div class="qty-controls" aria-label="تحكّم بالكمية">
+        <button class="qty-btn" data-action="decrease" aria-label="نقص">−</button>
+        <span class="small qty-display" aria-live="polite" style="min-width:26px;text-align:center">1</span>
+        <button class="qty-btn" data-action="increase" aria-label="زد">+</button>
+      </div>
+      <button class="add-btn" data-action="add" aria-label="أضف اراجيـل ليمون ونعنع">إضافة +</button>
+    </div>
+  </div>
+
+</main>
+
+<button class="cart-toggle" id="cartToggle" aria-expanded="false">سلة الطلبات 🧾 <span id="cart-count" class="badge" style="margin-inline-start:8px;display:none">0</span></button>
+
+<div class="cart-section cart-collapsed" id="cart-section" aria-hidden="true">
+  <div class="cart-header">
+    <h4 style="margin:0;color:var(--secondary)">طلباتك المختارة:</h4>
+    <button id="closeCart" class="remove-btn" aria-label="إغلاق السلة">✖</button>
+  </div>
+
+  <div id="cart-items-list"></div>
+
+  <div style="margin-top:8px">
+    <div class="total-price-bar">الإجمالي: <span id="total-price">₪0</span></div>
+
+    <div style="margin-bottom:8px">
+      <label class="small">رقم واتساب (حفظ محلي):</label>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <input id="wa-number" placeholder="مثال: 972501234567" />
+        <button id="save-number" class="add-btn">حفظ</button>
+      </div>
+    </div>
+
+    <label class="small">ملاحظة للطلب (اختياري):</label>
+    <textarea id="order-note" class="note" rows="2" placeholder="مثال: لا بصل، سريع التوصيل"></textarea>
+
+    <button class="send-btn" id="sendBtn">إرسال الطلب (واتساب) ✅</button>
+  </div>
+</div>
+
+<script>
+  // cart structure: [{name, price, qty}]
+  let cart = JSON.parse(localStorage.getItem('cart_menu_md')) || [];
+  let waNumber = localStorage.getItem('wa_number_menu_md') || '';
+  const cartSection = document.getElementById('cart-section');
+  const cartToggle = document.getElementById('cartToggle');
+  const closeCart = document.getElementById('closeCart');
+  const cartCountBadge = document.getElementById('cart-count');
+  const waInput = document.getElementById('wa-number');
+  const saveNumberBtn = document.getElementById('save-number');
+  const noteInput = document.getElementById('order-note');
+
+  // init saved wa number
+  waInput.value = waNumber;
+
+  function formatPrice(n) {
+    return '₪' + n;
+  }
+
+  // update price labels on page (in case you change currency symbol globally later)
+  document.querySelectorAll('[data-price-display]').forEach(el => {
+    const card = el.closest('.item-card');
+    if (!card) return;
+    const p = parseFloat(card.getAttribute('data-price') || '0');
+    el.textContent = formatPrice(p);
+  });
+
+  // quantity controls per card
+  document.querySelectorAll('.item-card').forEach(card => {
+    let qtyDisplay = card.querySelector('.qty-display');
+    let qty = 1;
+    card.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.getAttribute('data-action');
+      if (action === 'increase') {
+        qty = Math.min(99, qty + 1);
+        qtyDisplay.textContent = qty;
+      } else if (action === 'decrease') {
+        qty = Math.max(1, qty - 1);
+        qtyDisplay.textContent = qty;
+      } else if (action === 'add') {
+        const name = card.getAttribute('data-name');
+        const price = parseFloat(card.getAttribute('data-price') || '0');
+        addToCart(name, price, qty);
+        // reset qty to 1 after add
+        qty = 1;
+        qtyDisplay.textContent = qty;
+      }
+    });
+  });
+
+  function saveCart() {
+    localStorage.setItem('cart_menu_md', JSON.stringify(cart));
+  }
+
+  function updateCartUI() {
+    const list = document.getElementById('cart-items-list');
+    list.innerHTML = '';
+    let total = 0;
+    let itemsCount = 0;
+
+    cart.forEach((item, idx) => {
+      total += item.price * item.qty;
+      itemsCount += item.qty;
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <strong>${item.name}</strong>
+          <span class="small">كمية: ${item.qty} × ${formatPrice(item.price)} = ${formatPrice(item.price * item.qty)}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <div>
+            <button class="qty-btn" data-idx="${idx}" data-op="dec" aria-label="نقص كمية">−</button>
+            <button class="qty-btn" data-idx="${idx}" data-op="inc" aria-label="زد كمية">+</button>
+          </div>
+          <button class="remove-btn" data-idx="${idx}" aria-label="حذف صنف">❌</button>
+        </div>
+      `;
+      list.appendChild(div);
+    });
+
+    document.getElementById('total-price').innerText = formatPrice(total);
+
+    // cart count badge
+    if (itemsCount > 0) {
+      cartCountBadge.style.display = 'inline-block';
+      cartCountBadge.textContent = itemsCount;
+    } else {
+      cartCountBadge.style.display = 'none';
+    }
+
+    // bind remove and qty change buttons
+    list.querySelectorAll('button[data-op], button.remove-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = parseInt(btn.getAttribute('data-idx'), 10);
+        if (btn.getAttribute('data-op') === 'inc') {
+          cart[idx].qty += 1;
+        } else if (btn.getAttribute('data-op') === 'dec') {
+          cart[idx].qty = Math.max(1, cart[idx].qty - 1);
+        } else {
+          // remove
+          if (!confirm('هل تريد حذف هذا الصنف من السلة؟')) return;
+          cart.splice(idx, 1);
+        }
+        saveCart();
+        updateCartUI();
+      });
+    });
+
+    saveCart();
+  }
+
+  function addToCart(name, price, qty = 1) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      cart.push({ name, price, qty });
+    }
+    saveCart();
+    updateCartUI();
+    // open cart a bit to show feedback
+    openCart();
+  }
+
+  // cart toggle handlers
+  function openCart() {
+    cartSection.classList.remove('cart-collapsed');
+    cartSection.setAttribute('aria-hidden', 'false');
+    cartToggle.setAttribute('aria-expanded', 'true');
+  }
+  function closeCartFn() {
+    cartSection.classList.add('cart-collapsed');
+    cartSection.setAttribute('aria-hidden', 'true');
+    cartToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  cartToggle.addEventListener('click', () => {
+    if (cartSection.classList.contains('cart-collapsed')) openCart();
+    else closeCartFn();
+  });
+  closeCart.addEventListener('click', closeCartFn);
+
+  // save wa number
+  saveNumberBtn.addEventListener('click', () => {
+    waNumber = waInput.value.trim();
+    localStorage.setItem('wa_number_menu_md', waNumber);
+    alert('تم حفظ رقم الواتساب محلياً');
+  });
+
+  // send to WhatsApp
+  document.getElementById('sendBtn').addEventListener('click', () => {
+    if (!waInput.value.trim()) {
+      if (waNumber) waInput.value = waNumber;
+      else {
+        if (!confirm('رقم الواتساب غير مُدخل. هل تريد إدخاله الآن؟')) return;
+        waInput.focus();
+        return;
+      }
+    }
+    const phoneNumber = waInput.value.trim();
+    if (!/^\d{6,15}$/.test(phoneNumber)) {
+      if (!confirm('يبدو أن رقم الواتساب غير بصيغة رقمية صحيحة. الاستمرار؟')) {
+        waInput.focus();
+        return;
+      }
+    }
+    if (cart.length === 0) {
+      alert('السلة فارغة. أضف أصنافاً ثم حاول الإرسال.');
+      return;
+    }
+
+    const itemsText = cart.map(i => `${i.qty} × ${i.name} — ${formatPrice(i.price * i.qty)}`).join('\n');
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const note = noteInput.value.trim();
+    let fullMessage = `طلب جديد من مطعم المدينة:\n${itemsText}\n-----------------\nالإجمالي: ${formatPrice(total)}`;
+    if (note) fullMessage += `\nملاحظة: ${note}`;
+
+    // open whatsapp
+    const url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(fullMessage);
+    window.open(url, '_blank');
+  });
+
+  // initialize UI
+  updateCartUI();
+
+  // allow clearing localStorage for testing (console)
+  window._menu_debug_clear = () => {
+    localStorage.removeItem('cart_menu_md');
+    localStorage.removeItem('wa_number_menu_md');
+    cart = [];
+    waInput.value = '';
+    updateCartUI();
+    alert('تم مسح السلة والرقم المحفوظ');
+  };
+</script>
+
+</body>
+</html>
